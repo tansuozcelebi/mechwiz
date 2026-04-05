@@ -61,8 +61,8 @@ function AnimatedLink3D({
   const angle = Math.atan2(pos2.y - pos1.y, pos2.x - pos1.x);
   
   return (
-    <mesh position={[midpoint.x, midpoint.y, midpoint.z]} rotation={[0, 0, angle]}>
-      <cylinderGeometry args={[0.5, 0.5, length]} rotateX={Math.PI / 2} />
+    <mesh position={[midpoint.x, midpoint.y, midpoint.z]} rotation={[0, 0, angle - Math.PI / 2]}>
+      <cylinderGeometry args={[0.5, 0.5, length]} />
       <meshStandardMaterial 
         color={link.color || '#96ceb4'} 
         roughness={0.4}
@@ -73,7 +73,7 @@ function AnimatedLink3D({
 }
 
 function AnimatedMechanism3D({ mechanism }: { mechanism: Mechanism }) {
-  const { time, simulationState } = useMech();
+  const { time } = useMech();
   const [currentPositions, setCurrentPositions] = useState<Map<string, { x: number; y: number }>>(new Map());
   
   useEffect(() => {

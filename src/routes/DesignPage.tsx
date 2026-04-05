@@ -43,8 +43,8 @@ function Link3D({ link, joints }: { link: Link; joints: Joint[] }) {
   const angle = Math.atan2(end.y - start.y, end.x - start.x);
   
   return (
-    <mesh position={[midpoint.x, midpoint.y, midpoint.z]} rotation={[0, 0, angle]}>
-      <cylinderGeometry args={[0.5, 0.5, length]} rotateX={Math.PI / 2} />
+    <mesh position={[midpoint.x, midpoint.y, midpoint.z]} rotation={[0, 0, angle - Math.PI / 2]}>
+      <cylinderGeometry args={[0.5, 0.5, length]} />
       <meshStandardMaterial 
         color={link.color || '#96ceb4'} 
         roughness={0.4}
@@ -226,7 +226,7 @@ export default function DesignPage() {
         </Canvas3D>
       </div>
       
-      <style jsx>{`
+      <style>{`
         .design-page {
           display: flex;
           height: 100vh;
